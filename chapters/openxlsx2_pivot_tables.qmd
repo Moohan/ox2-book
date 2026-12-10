@@ -13,9 +13,9 @@ knitr::opts_chunk$set(
 
 Pivot tables are a feature of spreadsheet software dating back to Lotus Improv. They allow you to create interactive tables that aggregate data while still allowing the user to modify the table by changing the aggregation function or variables. Pivot tables are frequently used in reports to create something like a dashboard.
 
-Even though they are a long-requested feature, it took a while until support was added to `openxlsx2`. Since release 0.5, users have been able to use `wb_add_pivot_table()` and support has since improved so that it is now also possible to add slicers to pivot tables. Slicers further increase the dashboard character of pivot tables, as they provide a button interface to filter the pivot table.
+Even though they are a long-requested feature, it took a while until support was added to `openxlsx2`. Since release 0.5, users have been able to use `wb_add_pivot_table()` and support has since improved so that it is now also possible to add slicers to pivot tables. Slicers further increase the usefulness of pivot tables in dashboards, as they provide a button interface to filter the pivot table.
 
-The state of pivot tables is now that they work quite well, though they bring a few features users should be aware of. Most importantly, our function only provides the spreadsheet with instructions on how to create the pivot table, while the actual sheet where the table is supposed to appear remains empty until it is evaluated by the spreadsheet software. This is similar to our approach with formulas.
+Pivot tables now work quite well, though there are a few limitations users should be aware of. Most importantly, our function only provides the spreadsheet with instructions on how to create the pivot table, while the actual sheet where the table is supposed to appear remains empty until it is evaluated by the spreadsheet software. This is similar to our approach with formulas.
 
 Please, though, be a little careful if you start experimenting with pivot table parameters, as there are cases where the instructions can cause spreadsheet software to crash. Make copies and try to prevent some headaches afterwards. It is also a good idea to check the expected outcome of a pivot table. We will make use of the `{pivottabler}` package for this in this chapter, but there are obviously other ways in base R, or the many data wrangling packages like `{data.table}`, `{dplyr}` or `{polars}`.
 
@@ -57,7 +57,7 @@ Unlike those in `pivottabler`, the pivot tables in `openxlsx2` are not evaluated
 
 ### Filter, row, column, and data
 
-Similar to pivot tables in Excel, it is possible to assign variables to the table dimensions filter, row, column, and data. It is not required to have all dimensions filled. You can assign each variable only once per dimension, but can combine multiple variables.
+Similar to pivot tables in Excel, it is possible to assign variables to the table dimensions filter, row, column, and data. Not all dimensions need to be filled. You can assign each variable only once per dimension, but can combine multiple variables.
 
 ```{r}
 wb <- wb_workbook()$
@@ -155,7 +155,7 @@ knitr::include_graphics("../img/pt_four_types.png")
 
 ### Styling pivot tables
 
-There is no real support for individual pivot table styles. Aside from the default style, it is possible to disable the style and to apply auto format styles (for various styles see annex `G.3 - Built-in PivotTable AutoFormats` of @ECMA16pt1). In the example below style ID `4099` is applied; IDs range from `4096` to `4117`.
+There is no real support for individual pivot table styles. Aside from the default style, it is possible to disable the style and to apply auto format styles (for various styles see annex `G.3 - Built-in PivotTable AutoFormats` of @ECMA16pt1). In the example below, style ID `4099` is applied; IDs range from `4096` to `4117`.
 
 ```{r}
 wb <- wb_workbook() |>
@@ -199,7 +199,7 @@ if (interactive()) wb$open()
 knitr::include_graphics("../img/pt_styles.png")
 ```
 
-With `params`, it is possible to tweak many pivot table arguments such as `params = list(col_header_caption = "test caption")`. This way it is also possible to apply built-in pivot table styles. The default is `PivotStyleLight16` (for more built-in styles see `G.1 Built-in Table Styles` of @ECMA16pt1).
+With `params`, it is possible to tweak many pivot table arguments such as `params = list(col_header_caption = "test caption")`. This also makes it possible to apply built-in pivot table styles. The default is `PivotStyleLight16` (for more built-in styles see `G.1 Built-in Table Styles` of @ECMA16pt1).
 
 ```{r}
 wb <- wb_workbook()$
@@ -237,7 +237,7 @@ knitr::include_graphics("../img/pt_param_style.png")
 
 ### Pivot table `dims`
 
-It is possible to use `dims` without an end row. This way the entire column is used as input. This is obviously slower than using a fixed range, because the `wb_data()` object will contain each possible row.
+It is possible to use `dims` without an end row. This way, the entire column is used as input. This is obviously slower than using a fixed range, because the `wb_data()` object will contain each possible row.
 
 ```{r pivottabler}
 # original pivot table as reference
@@ -307,7 +307,7 @@ wb$add_pivot_table(
 
 ## Adding slicers to pivot tables
 
-Since `openxlsx2` release 1.1, it is possible to add slicers to pivot tables created with `wb_add_pivot_table()`. For this to work, you have to provide a name for the pivot table you are going to add and make sure that the slicer variable is actually 'activated' in the pivot table. Adding slicers to loaded pivot tables is not possible and the creation of slicers needs to go hand in hand with a pivot table.
+Since `openxlsx2` release 1.1, it is possible to add slicers to pivot tables created with `wb_add_pivot_table()`. For this to work, you have to provide a name for the pivot table you are going to add and make sure that the slicer variable is actually 'activated' in the pivot table. Adding slicers to loaded pivot tables is not possible; slicers must be created alongside the pivot table.
 
 It is possible to apply slicer styles with `params = list(style = "SlicerStyleLight2")`.
 
@@ -416,6 +416,6 @@ knitr::include_graphics("../img/pt_pivot_slicers.png")
 
 ## Final remarks
 
-As of now it is not possible to add charts to pivot tables. This would require pivot table evaluation to construct the `wb_data()` object and access the area where the pivot table is stored on the sheet.
+As of now, it is not possible to add charts to pivot tables. This would require pivot table evaluation to construct the `wb_data()` object and access the area where the pivot table is stored on the sheet.
 
 It is always a good idea to check that the constructed pivot table and the expected pivot table match. Either construct the pivot table manually or as shown here via `{pivottabler}` or maybe with either `{data.table}` or `{dplyr}`. It is a little tricky for `openxlsx2` to check whether the pivot table works when we have no real way to validate that it does.

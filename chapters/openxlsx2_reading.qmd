@@ -13,7 +13,7 @@ knitr::opts_chunk$set(
 
 ## Importing data
 
-Coming from `openxlsx`, you might know about `read.xlsx()` (two functions, one for files and one for workbooks) and `readWorkbook()`. These functions do slightly different things but serve similar purposes. In `openxlsx2` we tried our best to reduce the complexity both under the hood and for the user. In `openxlsx2`, they are replaced by `read_xlsx()` and `wb_read()`, which share the same underlying function, `wb_to_df()`.
+Coming from `openxlsx`, you might know about `read.xlsx()` (two functions, one for files and one for workbooks) and `readWorkbook()`. These functions do slightly different things but serve similar purposes. In `openxlsx2`, we tried our best to reduce the complexity both under the hood and for the user. In `openxlsx2`, they are replaced by `read_xlsx()` and `wb_read()`, which share the same underlying function, `wb_to_df()`.
 
 For this example, we will use data provided by the package. You can locate it in our "inst/extdata" folder. The files are included with the package source and you can open them in any calculation software as well.
 
@@ -36,9 +36,9 @@ wb_to_df(xl)
 
 The output is a data frame containing date, logical, numeric, and character data. The function for importing the file into R, `wb_to_df()`, provides options similar to those of the `openxlsx` functions `read.xlsx()` and `readWorkbook()`, as well as some new options that we will cover below. By default, the first row supplies column names, and the first column remains a data column (`row_names = FALSE`). The first sheet in the workbook is imported by default. If you want to switch this, either provide the `sheet` parameter with the correct index or provide the sheet name.
 
-### `col_names` - first row as column name
+### `col_names` - first row as column names
 
-In the previous example the first imported row was used as column names for the data frame. This is the default behavior, but it is not always wanted or expected. You can disable it.
+In the previous example, the first imported row was used as column names for the data frame. This is the default behavior, but it is not always wanted or expected. You can disable it.
 
 ```{r}
 # do not convert first row to column names
@@ -47,7 +47,7 @@ wb_to_df(xl, col_names = FALSE)
 
 ### `detect_dates` - convert cells to R dates
 
-The creators of the openxml standard are well known for mistakenly treating something as a date and `openxlsx2` has built-in ways to identify a cell as a date and will try to convert the value for you, but unfortunately this is not always a trivial task and might fail. In such a case we provide an option to disable the date conversion entirely. In this case the underlying numerical value will be returned.
+The creators of the openxml standard are well known for mistakenly treating something as a date and `openxlsx2` has built-in ways to identify a cell as a date and will try to convert the value for you, but unfortunately this is not always a trivial task and might fail. In such a case, we provide an option to disable the date conversion entirely. In this case, the underlying numerical value will be returned.
 
 ```{r}
 # do not try to identify dates in the data
@@ -56,14 +56,14 @@ wb_to_df(xl, detect_dates = FALSE)
 
 ### `show_formula` - show formulas instead of results
 
-Sometimes things might feel off. This can be because the openxml files are not updating formula results in the sheets unless they are opened in software that provides such functionality as certain tabular calculation software. Therefore the user might be interested in the underlying functions to see what is going on in the sheet. This is possible using `show_formula`.
+Sometimes things might feel off. This can be because the openxml files are not updating formula results in the sheets unless they are opened in software that provides such functionality as certain tabular calculation software. Therefore, the user might be interested in the underlying functions to see what is going on in the sheet. This is possible using `show_formula`.
 
 ```{r}
 # return the underlying Excel formula instead of their values
 wb_to_df(xl, show_formula = TRUE)
 ```
 
-### `dims` - read specific dimension
+### `dims` - read a specific cell range
 
 Sometimes the entire worksheet contains too much data; in such cases, we provide functions to read only a selected dimension range. Such a range consists of either a specific cell like "A1" or a cell range in the notation used in the openxml standard.
 
@@ -133,7 +133,7 @@ If the data source includes row names, set `row_names = TRUE` to use the first c
 wb_to_df(xl, sheet = 2, dims = "C6:G9", row_names = TRUE)
 ```
 
-### `types` - convert column to specific type
+### `types` - convert columns to specific types
 
 If the user wants to explicitly convert a column into a specific type, it is possible to pass the type via the `types` argument. Supply a named numeric or character vector to specify the type for one or more columns. Supported numeric codes and corresponding character names are `0` (`character`), `1` (`numeric`), `2` (`Date`), `3` (`POSIXct`), `4` (`logical`), `5` (`hms`) and `6` (`formula`).
 
@@ -173,15 +173,15 @@ xl <- system.file("extdata", "openxlsx2_example.xlsx", package = "openxlsx2")
 wb <- wb_load(file = xl)
 ```
 
-The additional options `wb_load()` provides are for internal use: `sheet` loads only a selected sheet from the workbook and `data_only` reads only the data parts from a workbook and ignores any additional graphics or pivot tables. Both options create workbook objects that can only be used to read data, and we do not recommend end users to use them. Especially not if they intend to re-export the workbook afterwards.
+The additional options `wb_load()` provides are for internal use: `sheet` loads only a selected sheet from the workbook and `data_only` reads only the data parts from a workbook and ignores any additional graphics or pivot tables. Both options create workbook objects that can only be used to read data, and we do not recommend that end users use them, especially if they intend to re-export the workbook afterward.
 
-Once a workbook is imported, we provide several functions to interact with and modify it (the `wb_to_df()` function mentioned above works the same way for an imported workbook). It is possible to add new sheets and remove sheets, as well as to add or remove data. R plots can be inserted and also the style of the workbook can be changed, including fonts, background colors, and number formats. There is a wealth of options explained in the man pages, the additional style vignette or the style chapter of this book.
+Once a workbook is imported, we provide several functions to interact with and modify it (the `wb_to_df()` function mentioned above works the same way for an imported workbook). It is possible to add new sheets and remove sheets, as well as to add or remove data. R plots can be inserted, and the workbook's style can also be changed, including fonts, background colors, and number formats. There is a wealth of options explained in the man pages, the additional style vignette or the style chapter of this book.
 
 ## Example: Reading real-world data
 
-Above, we have seen various ways to read data. There is just one downside: real-world data is usually not as nice and simple as the data we have seen above. Real-world data often has features that help us humans to understand and interpret tables, like headlines that span across multiple rows and columns, or descriptions before the data, and footnotes after the data. In addition it is often mixed with totals and subtotals, so even if the data is imported, it still requires a lot of data cleaning. There are ways `openxlsx2` can help in this regard. And while not necessarily required, actually looking at the data in spreadsheet software can help with its understanding.
+Above, we have seen various ways to read data. There is just one downside: real-world data is usually not as nice and simple as the data we have seen above. Real-world data often has features that help us humans to understand and interpret tables, like headings that span multiple rows and columns, or descriptions before the data, and footnotes after the data. In addition, it is often mixed with totals and subtotals, so even if the data is imported, it still requires a lot of data cleaning. There are ways `openxlsx2` can help in this regard. And while not necessarily required, actually looking at the data in spreadsheet software can help you understand it.
 
-The file we use is part of the publications from the US Census. "Table 1. Full-Time, Year-Round Workers by Education, Sex, and Detailed Occupation: ACS 2022." Available at the time of writing at: <https://www.census.gov/data/tables/2022/demo/acs-2022.html>. The table is rather large with multiple groups in columns and rows. [^openxlsx2_reading-1].
+The file we use is part of the publications from the US Census: "Table 1. Full-Time, Year-Round Workers by Education, Sex, and Detailed Occupation: ACS 2022." It is available at the time of writing at <https://www.census.gov/data/tables/2022/demo/acs-2022.html>. The table is rather large with multiple groups in columns and rows. [^openxlsx2_reading-1].
 
 [^openxlsx2_reading-1]: A backup of the file can be found here <https://janmarvin.github.io/openxlsx-data/Detailed_occupation_by_sex_and_education_ACS_2022_tab1.xlsx>.
 
@@ -205,7 +205,7 @@ df <- wb_to_df(wb, fill_merged_cells = TRUE, col_names = FALSE,
 # View(df)
 ```
 
-Using this we realize that the table has a few description rows ahead and a few footnotes below. Numeric data starts in row `8` and ends in `605`. The table spans columns `A` to `BG`. Therefore our dimensions will look like this `A7:BG605`. We start one row earlier than the data we want to read, because we expect a column name. In addition, there are a few missing values that we want to remove.
+Using this we realize that the table has a few description rows above the data and a few footnotes below. Numeric data starts in row `8` and ends in `605`. The table spans columns `A` to `BG`. Therefore, our dimensions will look like this: `A7:BG605`. We start one row earlier than the data we want to read, because we expect a column name. In addition, there are a few missing values that we want to remove.
 
 ```{r}
 dims <- "A7:BG605"
@@ -265,7 +265,7 @@ Let's say you have opened the file in spreadsheet software and identified a few 
 knitr::include_graphics("../img/read_dims_1.png")
 ```
 
-Since your output contains non-consecutive cells, which are basically a square, you can pass them as a single `dims` string. In the `dims` string we treat header and column differently. We can check with `dims_to_dataframe("A6:B6,D6,H6,A12:B17,D12:D17,H12:H17", fill = TRUE, empty_rm = TRUE)` if our `dims` object works. Since we see no blanks, every cell is matched.
+Since your output contains non-consecutive cells, which are basically a square, you can pass them as a single `dims` string. In the `dims` string we treat the header and the data rows differently. We can check with `dims_to_dataframe("A6:B6,D6,H6,A12:B17,D12:D17,H12:H17", fill = TRUE, empty_rm = TRUE)` if our `dims` object works. Since we see no blanks, every cell is matched.
 
 ```{r}
 wb_to_df(
@@ -293,7 +293,7 @@ wb_to_df(
 
 ### Read data header and body in parts
 
-Using only the last row right above the data can result in many duplicated column names. It is not always possible to avoid this, but sometimes it is possible to create unique names by combining the multiple header rows. In the code below, we read two `df` objects, the `df_head` and the `df_body`. Once the data is imported, it is straightforward to modify the `df_head` object to create a unique column name.
+Using only the last row right above the data can result in many duplicated column names. It is not always possible to avoid this, but sometimes it is possible to create unique names by combining the multiple header rows. In the code below, we read two `df` objects, `df_head` and `df_body`. Once the data is imported, it is straightforward to modify the `df_head` object to create unique column names.
 
 ```{r}
 # read body
@@ -324,11 +324,11 @@ head(names(df), 10)
 head(df[seq_len(5)])
 ```
 
-Given enough knowledge about certain data files, it is often possible to identify cells, similar to `VLOOKUP()` in spreadsheets. In our case, we could maybe make use of e.g. `which(df$A == "Total")` or `int2col(which(df[6, ] == "Men"))`. But such cases require a bit more hand-tailored solutions. From experience the most important thing is to remain critical of the imported data. There are many things that can go wrong, like picking the wrong column, or the wrong spreadsheet. Don't be shy to check your work against spreadsheet software. Again and again.
+Given enough knowledge about certain data files, it is often possible to identify cells, similar to `VLOOKUP()` in spreadsheets. In our case, we could maybe make use of e.g. `which(df$A == "Total")` or `int2col(which(df[6, ] == "Men"))`. But such cases require more tailored solutions. From experience, the most important thing is to remain critical of the imported data. There are many things that can go wrong, like picking the wrong column, or the wrong spreadsheet. Don't be shy to check your work against spreadsheet software. Again and again.
 
 ### Bonus: clean up this xlsx table
 
-Obviously something is wrong in the xlsx file. We have already worked with the data, so let's see if we can clean it up.
+Obviously, something is wrong in the xlsx file. We have already worked with the data, so let's see if we can clean it up.
 
 ```{r}
 # fix some broken indentation in the file - this is only to please my OCD
@@ -384,7 +384,7 @@ aggregate(Total.Estimate ~ Group, data = tab, sum)
 
 ## Another real-world data example
 
-Since release 1.22, it is possible to use `+` and `-` as wildcards in `dims`. This allows reading the following file in a single `wb_to_df()` call, even though the data is rather "untidy" spread on the sheet. Months are spread horizontally and there is a gap between the row names, the column names, and the data. [^openxlsx2_reading-2].
+Since release 1.22, it is possible to use `+` and `-` as wildcards in `dims`. This allows reading the following file in a single `wb_to_df()` call, even though the data is spread across the sheet in a rather "untidy" way. Months are spread horizontally and there is a gap between the row names, the column names, and the data. [^openxlsx2_reading-2].
 
 [^openxlsx2_reading-2]: A backup of the file can be found here <https://janmarvin.github.io/openxlsx-data/cpb-world-trade-monitor-september-2025.xlsx>.
 

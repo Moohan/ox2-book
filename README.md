@@ -1,6 +1,6 @@
 # The `openxlsx2` book
 
-This is an approach to bundle and extend the [`openxlsx2`](https://github.com/JanMarvin/openxlsx2) vignettes and examples. This is a work in progress. If you encounter any issues, please head over to `openxlsx2` and file the issue there.
+This is an approach to bundle and extend the [`openxlsx2`](https://github.com/JanMarvin/openxlsx2) vignettes and examples. This is a work in progress. If you encounter any issues, please head over to `openxlsx2` and file an issue there.
 
 This book contains
 

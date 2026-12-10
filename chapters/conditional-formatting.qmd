@@ -11,7 +11,7 @@ set.seed(123)
 library(openxlsx2)
 ```
 
-With `openxlsx2` it is possible to add conditional formatting, databars, and sparklines to the spreadsheet as a dynamic layer to data visualization, enhancing the interpretation and analysis of information. They help with presenting complex data sets, providing a visual representation that goes beyond raw numbers. It is possible to modify each with various style options.
+With `openxlsx2` it is possible to add conditional formatting, databars, and sparklines to the spreadsheet as a dynamic layer of data visualization, enhancing the interpretation and analysis of information. They help present complex datasets, providing a visual representation that goes beyond raw numbers. It is possible to modify each with various style options.
 
 **1. Conditional Formatting:**
 Conditional formatting enables users to apply a cell style overlay based on predefined rules. This can highlight patterns, trends, and anomalies within the data. The rules make it possible to highlight data visually without having to style every cell individually.
@@ -24,13 +24,13 @@ Sparklines are compact, miniature charts embedded within a single cell, offering
 
 ## Conditional Formatting
 
-Conditional formatting is helpful to visually emphasize trends, outliers, or other important aspects of the data it is applied to. In `openxlsx2` conditional formatting is applied as follows:
+Conditional formatting is helpful to visually emphasize trends, outliers, or other important aspects of the data it is applied to. In `openxlsx2`, conditional formatting is applied as follows:
 
 1. Select dimension range: First, select the range of cells to which the conditional formatting will be applied.
 
 2. Define a rule: Define a rule or condition that will be used for the formatting.
 
-3. Define a style: (optional) the style used by conditional formatting of various cells can differ. These styles can include, for example, changes to the font, background, and borders.
+3. Define a style (optional): The style used by conditional formatting of various cells can differ. These styles can include, for example, changes to the font, background, and borders.
 
 We will use the following workbook and the two styles to distinguish between negative and positive values.
 
@@ -68,7 +68,7 @@ wb$add_conditional_formatting(
 )
 ```
 
-### Highlight row dependent on first cell in row
+### Highlight rows based on the first cell in each row
 
 ```{r echo=FALSE, warning=FALSE}
 knitr::include_graphics("../img/cf_moving_row.png")
@@ -92,7 +92,7 @@ wb$add_conditional_formatting(
 )
 ```
 
-### Highlight column dependent on first cell in column
+### Highlight columns based on the first cell in each column
 
 ```{r echo=FALSE, warning=FALSE}
 knitr::include_graphics("../img/cf_moving_col.png")
@@ -116,7 +116,7 @@ wb$add_conditional_formatting(
 )
 ```
 
-### Highlight entire range cols X rows dependent only on cell A1
+### Highlight the entire range based only on cell A1
 
 ```{r echo=FALSE, warning=FALSE}
 knitr::include_graphics("../img/cf_dependent_on.png")
@@ -246,7 +246,7 @@ wb$add_conditional_formatting(
 )
 ```
 
-### Colorscale colors cells based on cell value
+### Color scales color cells based on their values
 
 ```{r echo=FALSE, warning=FALSE, out.width="100%", fig.cap="Yep, that is a color scale image."}
 knitr::include_graphics("../img/cf_color_scale.png")
@@ -259,7 +259,7 @@ wb$add_worksheet("colorScale", zoom = 30)
 wb$add_data("colorScale", x = df, col_names = FALSE) ### write data.frame
 ```
 
-Rule is a vector of colors of length 2 or 3 (any hex color or any of `colors()`). If rule is `NULL`, the minimum and maximum cell values are used. Rule must be the same length as style or L.
+The rule is a vector of 2 or 3 colors (any hex color or any of `colors()`). If rule is `NULL`, the minimum and maximum cell values are used. Rule must be the same length as style or L.
 
 ```{r}
 wb$add_conditional_formatting(
@@ -279,7 +279,7 @@ wb$set_row_heights("colorScale", rows = seq_len(nrow(df)), heights = 7.5)
 knitr::include_graphics("../img/cf_between.png")
 ```
 
-Highlight cells in interval \[-2, 2\]
+Highlight cells in the interval \[-2, 2\]
 
 ```{r}
 wb$add_worksheet("between")

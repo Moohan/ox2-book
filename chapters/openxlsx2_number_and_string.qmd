@@ -11,7 +11,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-Unlike `R`, spreadsheets do not require identical data types. While in `R` a column always consists of a single type (the base types supported by `openxlsx2` are `character`, `integer`, `numeric`, `Date`, and `POSIXct`/`POSIXlt`), spreadsheets might consist of arbitrary mixes of data types. For example, cells in the same column can contain different types of data. In addition, some spreadsheet software has issues identifying certain date types and a well-known issue of spreadsheets is the number stored as text error. Below we will describe ways to write data with `openxlsx2` and how to handle the most common types, character and numeric. In addition, `openxlsx2` also supports dates, date formats and makes use of the `hms` date class.
+Unlike `R`, spreadsheets do not require identical data types. While in `R` a column always consists of a single type (the base types supported by `openxlsx2` are `character`, `integer`, `numeric`, `Date`, and `POSIXct`/`POSIXlt`), spreadsheets might consist of arbitrary mixes of data types. For example, cells in the same column can contain different types of data. In addition, some spreadsheet software has issues identifying certain date types, and another well-known issue is the number-stored-as-text error. Below, we will describe ways to write data with `openxlsx2` and how to handle the most common types, character and numeric. In addition, `openxlsx2` also supports dates, date formats and makes use of the `hms` date class.
 
 ```{r}
 library(openxlsx2)
@@ -21,7 +21,7 @@ wb <- wb_workbook()
 
 ## Default numeric data frame
 
-Using a few rows of the `cars` data frame we show how to write numerics. The strings are left aligned and the numbers right aligned.
+Using a few rows of the `cars` data frame, we show how to write numerics. The strings are left-aligned and the numbers are right-aligned.
 
 ```{r}
 # default data frame
@@ -81,7 +81,7 @@ wb$add_data(x = 1:4, dims = "C5,D4,E5,F4", enforce = TRUE)
 
 ## Data frame with a multi-row header
 
-Now we alter the data frame with a second row containing the column label. Since `R` does not know mixed column types the entire data frame is converted to character.
+Now we alter the data frame with a second row containing the column label. Since these columns cannot contain mixed atomic types, the entire data frame is converted to character.
 
 ```{r}
 # add subtitle to the data
@@ -97,7 +97,7 @@ str(dat_w_subtitle)
 wb$add_worksheet("dat_w_subtitle")$add_data(x = dat_w_subtitle)
 ```
 
-Now the data is written as strings. Therefore the numbers are not written as `4`, but as `"4"`. In the openxml format characters are treated differently from numbers and are stored as inline strings (`openxlsx2` default) or as shared strings. The file loads fine, but now all cells are right aligned and the previous numeric cells are all showing the number stored as text error. Spreadsheet software will treat these cells independently of the data type, so it does not matter other than the error being thrown and that number formats are not applied.
+Now the data is written as strings. Therefore the numbers are not written as `4`, but as `"4"`. In the openxml format, characters are treated differently from numbers and are stored as inline strings (`openxlsx2` default) or as shared strings. The file loads fine, but now all cells are right aligned and the previous numeric cells are all showing the number stored as text error. Spreadsheet software will treat these cells independently of the data type, so it does not matter other than the error being thrown and that number formats are not applied.
 
 Since conversions to character are sometimes not wanted, we provide a way to detect these numbers stored as text and will convert them when the data is written into the workbook.
 
@@ -108,7 +108,7 @@ wb$add_worksheet("string_nums")$add_data(x = dat_w_subtitle)
 options("openxlsx2.string_nums" = NULL)
 ```
 
-This way, the data is written as numerics, but still right aligned. This is due to the cell style, otherwise it looks entirely identical to the previous attempt. Since this conversion is not generally wanted, this option needs to be enabled explicitly. Generally `openxlsx2` assumes that the users are mature and want what they request.
+This way, the data is written as numerics, but still right aligned. This is due to the cell style; otherwise, it looks entirely identical to the previous attempt. Since this conversion is not generally wanted, this option needs to be enabled explicitly. Generally `openxlsx2` assumes that the users are mature and want what they request.
 
 ## How to write multiple header rows?
 

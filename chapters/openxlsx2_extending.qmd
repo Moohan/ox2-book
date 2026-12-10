@@ -41,7 +41,7 @@ wb_load(xlsx)$to_df() |> head()
 
 ## `flexlsx` - Exporting `flextable` to workbooks
 
-Using `flexlsx` [@flexlsx] you can extend `openxlsx2` to write `flextable` objects [@flextable] to spreadsheets. Various styling options are supported. A detailed description of how to create flextables is given in the flextable book (a link is in the bibliography).
+Using `flexlsx` [@flexlsx], you can extend `openxlsx2` to write `flextable` objects [@flextable] to spreadsheets. Various styling options are supported. A detailed description of how to create flextables is given in the flextable book (a link is in the bibliography).
 
 ```{r}
 #| output: false
@@ -68,7 +68,7 @@ knitr::include_graphics("../img/ex_flextable.png")
 
 ## `gtxlsx` - Exporting `gt`, `lt` and HTML to workbooks
 
-Using `gtxlsx` [@gtxlsx] you can extend `openxlsx2` to write `gt` objects [@gt], `lt` objects [@lt] and HTML to spreadsheets. Various styling options are supported.
+Using `gtxlsx` [@gtxlsx], you can extend `openxlsx2` to write `gt` objects [@gt], `lt` objects [@lt] and HTML to spreadsheets. Various styling options are supported.
 
 ```{r}
 library(gt)
@@ -109,7 +109,7 @@ if (interactive()) wb$open()
 
 ## `openxlsx2Extras` - Extending `openxlsx2`
 
-Early in development, `openxlsx2Extras` [@openxlsx2Extras] allows extending various functions for user convenience or for features that complement `openxlsx2` and are therefore not necessarily required by the package itself.
+Early in development, `openxlsx2Extras` [@openxlsx2Extras] allows you to extend various functions for user convenience or for features that complement `openxlsx2` and are therefore not necessarily required by the package itself.
 
 One example (more can be found on the project's GitHub and pkgdown pages) is the following.
 
@@ -125,7 +125,7 @@ wb_new_workbook(
 
 ## `ovbars` - Reading the `vbaProject.bin`
 
-Another niche package is `ovbars` [@ovbars]. This package allows reading the binary blob that contains macros in `xlsm` and potentially `xlsb` files. The package allows extracting the VBA code.
+Another niche package is `ovbars` [@ovbars]. This package allows reading the binary blob that contains macros in `xlsm` and potentially `xlsb` files. The package allows you to extract the VBA code.
 
 ```{r}
 url <- "https://github.com/JanMarvin/openxlsx-data/raw/refs/heads/main"
@@ -186,7 +186,7 @@ It also provides a linter and can handle translations.
 
 ## `oxview` - view `wbWorkbook`s in HTML
 
-[@oxview] bundles the JavaScript library `office-open-xml-viewer` (https://github.com/yukiyokotani/office-open-xml-viewer) in an R package that allows viewing and interacting with spreadsheets via the RStudio viewer pane or any web browser. The library allows not only viewing `openxlsx2` files, but all Office Open XML files. So `pptx` and `docx` are supported as well. At the moment (Sep 2026) the library is actively developed and various fixes are still being implemented.
+[@oxview] bundles the JavaScript library `office-open-xml-viewer` (https://github.com/yukiyokotani/office-open-xml-viewer) in an R package that allows viewing and interacting with spreadsheets via the RStudio viewer pane or any web browser. The library allows you to view not only `openxlsx2` files but all Office Open XML files. So `pptx` and `docx` are supported as well. At the moment (Sep 2026), the library is actively developed and various fixes are still being implemented.
 
 ```{r}
 if (interactive()) oxview::ox_view(wb)
