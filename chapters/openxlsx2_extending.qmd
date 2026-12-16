@@ -16,7 +16,7 @@ library(openxlsx2)
 
 ## `msoc` - Encrypting / Decrypting workbooks
 
-You might want to look at `msoc` [@msoc] for Open XML file-level encryption and decryption.
+You might want to look at `msoc` [@msoc] for Office Open XML file-level encryption and decryption.
 
 ```{r}
 library(msoc)
